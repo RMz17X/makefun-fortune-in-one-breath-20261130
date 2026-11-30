@@ -98,13 +98,32 @@ or a slogan.
 4. Edge cases (guard logic): an 81-char line rejected, an 80-char line accepted,
    a 1-char line accepted, empty and whitespace-only lines rejected, a two-line
    line rejected; the winner (65) accepted.
-5. `git status` after the run: 5 tracked files in the first commit; `out/` is
+5. `git status` after the run: 4 tracked files in the first commit
+   (`LICENSE`, `README.md`, `main.ts`, `notes.md` — build checkpoint notes);
+   `.gitignore` + `BUILD.md` arrived in the follow-up commit. `out/` is
    gitignored and was removed before committing.
 6. NOT run (out of scope for the build run): `makefun check`, bundle, submit.
    No grade-local exists for this competition.
 
-## Council status
+## Council status — PASS (1 Dec 2026 ~00:20 WIB, sweep run)
 
-Council (§6 RULES.md) NOT yet run — runs in the NEXT sweep run (prize $2 < $100,
-simple build: 5 reviewers). No bundle/submit until a council PASS is recorded
-here and in state.building.
+Council (§6 RULES.md): 5 reviewers (prize $2 < $100, simple build).
+**Verdict: PASS — 0 BLOCKING across all 5 lenses.** No fix pass required
+(no BLOCKING); NITs recorded below, none blocking. Bundle/submit may
+proceed in the NEXT run (query DB for usage rows of build agent
+`da652491-b850-499e-9c1b-1d2ff875ddaa`, append to muse-usage.jsonl, bundle
+with `--session` that agent, check 0 failed, then submit with HEAD SHA).
+
+| Lens | Verdict | BLOCKING | NITs |
+|---|---|---|---|
+| Correctness | PASS | 0 | 2 — single-line guard misses U+2028/U+2029; whitespace def is JS `trim()` set (both no effect: shipped line is plain ASCII prose) |
+| Fidelity | PASS | 0 | 4 — v1→v2 revision asserted in BUILD.md, not repo-verifiable (transcript gate checks it at submit); BUILD.md named code commit a00b3dc vs HEAD ca2368b (submit must use HEAD SHA); owner.json exemption unverifiable from files (check confirms at submit); notes.md undescribed (now fixed: see test §5) |
+| Verification | PASS | 0 | 2 — BUILD.md file count wrong (said 5, first commit has 4 — fixed in this commit); v1→v2 re-run not independently re-runnable from retained artifacts (no v1 artifact; current output verified byte-exact vs source line) |
+| Security and privacy | PASS | 0 | 1 — `MAKEFUN_OUTPUT_DIR` used unsanitized (env set by trusted grader harness; filename is a fixed literal; content is public) |
+| Judge-fit / anti-slop | PASS | 0 | 4 — cliché-adjacent components ("look up", "only one life"); mild scold/guilt risk on criterion 5; memorability is image-only, no rhythmic hook; criterion 4 narrow (screens only, no uncertainty/change). Winner still beats runner-up A on criterion 1, the judge's first criterion. |
+
+All 5 reviewers re-ran the program / checked the repo independently
+(read-only, /tmp scratch): output 65 chars/65 bytes, deterministic,
+all 7 edge cases as claimed; remote repo HEAD ca2368b, 6 tracked files,
+no secrets in tree or history; README badges + About (homepage, topic
+`makefun`) + MIT license + repo created after open all verified.
